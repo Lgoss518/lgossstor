@@ -1,6 +1,6 @@
 (function () {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-// TVDYALEK — top sections: Icon, Logo, Nav, Hero, Features
+// LGOSS STORE — top sections: Icon, Logo, Nav, Hero, Features
 const {
   I,
   FEATURES,
@@ -75,7 +75,7 @@ function TvMock() {
     name: "play"
   })), /*#__PURE__*/React.createElement("b", {
     className: "grad-text"
-  }, "TVDYALEK"), /*#__PURE__*/React.createElement("span", {
+  }, "LGOSS STORE"), /*#__PURE__*/React.createElement("span", {
     className: "ui-top-icons"
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "search"

@@ -1,5 +1,5 @@
 (function () {
-// TVDYALEK — App root: theme tweaks + page assembly
+// LGOSS STORE — App root: theme tweaks + page assembly
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "theme": "gold",
   "headFont": "Changa",

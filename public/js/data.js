@@ -1,4 +1,4 @@
-// TVDYALEK — shared data + inline SVG icon paths (plain JS, no JSX)
+// LGOSS STORE — shared data + inline SVG icon paths (plain JS, no JSX)
 (function () {
   const I = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
