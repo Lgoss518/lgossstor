@@ -32,7 +32,7 @@ src="https://www.facebook.com/tr?id=2071298510938416&ev=PageView&noscript=1"
 <meta property="og:description" content="+60,000 قناة · +120,000 فيلم ومسلسل 4K · تفعيل فوري · يعمل في كل العالم">
 <meta property="og:image" content="/lgoss/logo.png">
 <meta name="theme-color" content="#0B0906">
-<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="icon" type="image/png" href="/lgoss/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Changa:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
