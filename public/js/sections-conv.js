@@ -1,5 +1,5 @@
 (function () {
-// TVDYALEK — conversion components: PromoBar, CountUp, MarqueeStrip, DuoOffer, TrustStrip, StickyCta
+// LGOSS STORE — conversion components: PromoBar, CountUp, MarqueeStrip, DuoOffer, TrustStrip, StickyCta
 const {
   PLANS: CONV_PLANS
 } = window.TVD;
@@ -253,11 +253,11 @@ function MidCtaTrial({
     className: "midcta-copy"
   }, /*#__PURE__*/React.createElement("div", {
     className: "midcta-kicker"
-  }, "\u0644\u0633\u062A \u0645\u062A\u0623\u0643\u062F\u0627\u064B \u0628\u0639\u062F\u061F"), /*#__PURE__*/React.createElement("h3", null, "\u062C\u0631\u0651\u0628 24 \u0633\u0627\u0639\u0629 \u0643\u0627\u0645\u0644\u0629 \u0628\u062B\u0645\u0646 \u0642\u0647\u0648\u0629"), /*#__PURE__*/React.createElement("p", null, "\u0643\u0644 \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u0648\u0627\u0644\u0623\u0641\u0644\u0627\u0645 \u0648\u0627\u0644\u0645\u0633\u0644\u0633\u0644\u0627\u062A \u2014 \u062A\u0641\u0639\u064A\u0644 \u0641\u0648\u0631\u064A \u062E\u0644\u0627\u0644 \u062F\u0642\u0627\u0626\u0642\u060C \u0641\u064A \u0623\u064A \u062F\u0648\u0644\u0629")), /*#__PURE__*/React.createElement("div", {
+  }, "\u0644\u0633\u062A \u0645\u062A\u0623\u0643\u062F\u0627\u064B \u0628\u0639\u062F\u061F"), /*#__PURE__*/React.createElement("h3", null, "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629 \u0644\u0645\u062F\u0629 3 \u0633\u0627\u0639\u0627\u062A"), /*#__PURE__*/React.createElement("p", null, "\u0643\u0644 \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u0648\u0627\u0644\u0623\u0641\u0644\u0627\u0645 \u0648\u0627\u0644\u0645\u0633\u0644\u0633\u0644\u0627\u062A \u2014 \u062A\u0641\u0639\u064A\u0644 \u0641\u0648\u0631\u064A \u062E\u0644\u0627\u0644 \u062F\u0642\u0627\u0626\u0642\u060C \u0641\u064A \u0623\u064A \u062F\u0648\u0644\u0629")), /*#__PURE__*/React.createElement("div", {
     className: "midcta-price"
   }, /*#__PURE__*/React.createElement("span", {
     className: "grad-text"
-  }, "20 \u062F\u0631\u0647\u0645\u0627\u064B"), /*#__PURE__*/React.createElement("small", null, "\u0644\u0645\u062F\u0629 24 \u0633\u0627\u0639\u0629")), /*#__PURE__*/React.createElement("button", {
+  }, "\u0645\u062C\u0627\u0646\u0627\u064B"), /*#__PURE__*/React.createElement("small", null, "\u0644\u0645\u062F\u0629 3 \u0633\u0627\u0639\u0627\u062A")), /*#__PURE__*/React.createElement("button", {
     className: "btn btn-ghost btn-lg",
     onClick: () => onOrder(trial)
   }, "\u062C\u0631\u0651\u0628 \u0627\u0644\u0622\u0646"))));
@@ -278,11 +278,12 @@ function MidCtaYear({
     className: "midcta-copy"
   }, /*#__PURE__*/React.createElement("div", {
     className: "midcta-kicker"
-  }, "\u0627\u0644\u0639\u0631\u0636 \u0627\u0644\u0623\u0643\u062B\u0631 \u0637\u0644\u0628\u0627\u064B \u2014 \u0648\u0641\u0651\u0631 45%"), /*#__PURE__*/React.createElement("h3", null, "\u0633\u0646\u0629 \u0643\u0627\u0645\u0644\u0629 + \u0634\u0647\u0631 \u0647\u062F\u064A\u0629 + \u062A\u0641\u0639\u064A\u0644 \u0645\u062C\u0627\u0646\u064A \uD83C\uDF81"), /*#__PURE__*/React.createElement("p", null, "\u2248 29 \u062F\u0631\u0647\u0645\u0627\u064B \u0641\u064A \u0627\u0644\u0634\u0647\u0631 \u0641\u0642\u0637 \u2014 \u0645\u0639 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u062C\u0627\u0646\u0627\u064B \u0648\u0633\u0639\u0631 \u0645\u062C\u0645\u0651\u062F \u0628\u062F\u0648\u0646 \u0623\u064A \u0632\u064A\u0627\u062F\u0629 \u0639\u0646\u062F \u0627\u0644\u062A\u062C\u062F\u064A\u062F")), /*#__PURE__*/React.createElement("div", {
+  }, "\u0627\u0644\u0639\u0631\u0636 \u0627\u0644\u0623\u0643\u062B\u0631 \u0637\u0644\u0628\u0627\u064B"), /*#__PURE__*/React.createElement("h3", null, "\u0633\u0646\u0629 \u0643\u0627\u0645\u0644\u0629 + \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642"), /*#__PURE__*/React.createElement("p", null, "\u0627\u0634\u062A\u0631\u0627\u0643 \u0633\u0646\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0639 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u2014 \u0628\u0633\u0639\u0631 \u0645\u062C\u0645\u0651\u062F \u0648\u0628\u062F\u0648\u0646 \u0623\u064A \u0632\u064A\u0627\u062F\u0629 \u0639\u0646\u062F \u0627\u0644\u062A\u062C\u062F\u064A\u062F")), /*#__PURE__*/React.createElement("div", {
     className: "midcta-price"
   }, /*#__PURE__*/React.createElement("span", {
     className: "grad-text"
-  }, m12.price, " \u062F\u0631\u0647\u0645"), /*#__PURE__*/React.createElement("small", null, "\u0644\u0633\u0646\u0629 \u0643\u0627\u0645\u0644\u0629")), /*#__PURE__*/React.createElement("button", {
+  }, "369 \u062F\u0631\u0647\u0645"), /*#__PURE__*/React.createElement("small", null, "\u0644\u0633\u0646\u0629 \u0643\u0627\u0645\u0644\u0629 + \u062A\u0641\u0639\u064A\u0644")), /*#__PURE__*/React.createElement("button", {
+
     className: "btn btn-primary btn-lg btn-shine",
     onClick: () => onOrder(m12)
   }, "\u0627\u0634\u062A\u0631\u0643 \u0633\u0646\u0629 \u0643\u0627\u0645\u0644\u0629"))));
@@ -344,7 +345,7 @@ function HowItWorks({
     className: "how-cta-alt"
   }, "\u0623\u0648 ", /*#__PURE__*/React.createElement("button", {
     onClick: () => onOrder(trial)
-  }, "\u062C\u0631\u0651\u0628 \u064A\u0648\u0645\u0627\u064B \u0643\u0627\u0645\u0644\u0627\u064B \u0628\u0640 20 \u062F\u0631\u0647\u0645\u0627\u064B \u0641\u0642\u0637")))));
+  }, "\u062C\u0631\u0651\u0628 \u064A\u0648\u0645\u0627\u064B \u0643\u0627\u0645\u0644\u0627\u064B \u0628\u0640 \u0645\u062C\u0627\u0646\u0627\u064B \u0641\u0642\u0637")))));
 }
 
 /* World Cup 2026 — timely event band */
@@ -408,7 +409,7 @@ function WorldCup({
   }, "\u0627\u0634\u062A\u0631\u0643 \u0633\u0646\u0629 \u0648\u062A\u0627\u0628\u0639 \u0627\u0644\u0645\u0648\u0646\u062F\u064A\u0627\u0644 \u0643\u0627\u0645\u0644\u0627\u064B"), /*#__PURE__*/React.createElement("button", {
     className: "btn btn-ghost btn-lg",
     onClick: () => onOrder(trial)
-  }, "\u0634\u0627\u0647\u062F \u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u064A\u0648\u0645 \u0628\u0640 20 \u062F\u0631\u0647\u0645\u0627\u064B"))))));
+  }, "\u0634\u0627\u0647\u062F \u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u064A\u0648\u0645 \u0628\u0640 \u0645\u062C\u0627\u0646\u0627\u064B"))))));
 }
 
 /* One-day trial banner (10 DH) */
@@ -440,7 +441,7 @@ function StickyCta({
 }) {
   return /*#__PURE__*/React.createElement("div", {
     className: "sticky-cta"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "\u0628\u0627\u0642\u0627\u062A \u062A\u0628\u062F\u0623 \u0645\u0646 99 \u062F\u0631\u0647\u0645\u0627\u064B"), /*#__PURE__*/React.createElement("small", null, "\u062A\u0641\u0639\u064A\u0644 \u0641\u0648\u0631\u064A + \u0636\u0645\u0627\u0646 \u064A\u0648\u0645\u064A\u0646")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "\u0628\u0627\u0642\u0627\u062A \u062A\u0628\u062F\u0623 \u0645\u0646 69 \u062F\u0631\u0647\u0645\u0627\u064B"), /*#__PURE__*/React.createElement("small", null, "\u062A\u0641\u0639\u064A\u0644 \u0641\u0648\u0631\u064A + \u0636\u0645\u0627\u0646 \u064A\u0648\u0645\u064A\u0646")), /*#__PURE__*/React.createElement("button", {
     className: "btn btn-primary",
     onClick: () => onOrder()
   }, "\u0627\u0634\u062A\u0631\u0643 \u0627\u0644\u0622\u0646"));

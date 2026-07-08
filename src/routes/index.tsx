@@ -25,14 +25,14 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2071298510938416&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<title>TVDYALEK — عالم الترفيه بلا حدود</title>
-<meta name="description" content="TVDYALEK — أكثر من 60,000 قناة و+120,000 فيلم ومسلسل بجودة 4K. تفعيل فوري، دعم 24/7، ويعمل في جميع دول العالم.">
+<title>LGOSS STORE — عالم الترفيه بلا حدود</title>
+<meta name="description" content="LGOSS STORE — أكثر من 60,000 قناة و+120,000 فيلم ومسلسل بجودة 4K. تفعيل فوري، دعم 24/7، ويعمل في جميع دول العالم.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TVDYALEK — تلفازك .. على طريقتك">
+<meta property="og:title" content="LGOSS STORE — تلفازك .. على طريقتك">
 <meta property="og:description" content="+60,000 قناة · +120,000 فيلم ومسلسل 4K · تفعيل فوري · يعمل في كل العالم">
-<meta property="og:image" content="/images/og-image.png">
+<meta property="og:image" content="/lgoss/logo.png">
 <meta name="theme-color" content="#0B0906">
-<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="icon" type="image/png" href="/lgoss/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Changa:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">

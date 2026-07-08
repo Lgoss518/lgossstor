@@ -1,5 +1,5 @@
 (function () {
-// TVDYALEK — mid/bottom sections: Showcase, Pricing, Devices+Steps, Reasons, Quotes, FAQ, CTA, Footer, WhatsApp
+// LGOSS STORE — mid/bottom sections: Showcase, Pricing, Devices+Steps, Reasons, Quotes, FAQ, CTA, Footer, WhatsApp
 const {
   PLANS,
   DEVICES,
@@ -141,7 +141,7 @@ function Reasons() {
     className: "reasons-head reveal"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "section-kicker"
-  }, "\u0644\u0645\u0627\u0630\u0627 TVDYALEK\u061F"), /*#__PURE__*/React.createElement("h2", null, "\u0623\u0633\u0628\u0627\u0628 \u0625\u0636\u0627\u0641\u064A\u0629 ", /*#__PURE__*/React.createElement("span", {
+  }, "\u0644\u0645\u0627\u0630\u0627 LGOSS STORE\u061F"), /*#__PURE__*/React.createElement("h2", null, "\u0623\u0633\u0628\u0627\u0628 \u0625\u0636\u0627\u0641\u064A\u0629 ", /*#__PURE__*/React.createElement("span", {
     className: "grad-text"
   }, "\u0644\u0644\u0627\u0646\u0636\u0645\u0627\u0645"))), /*#__PURE__*/React.createElement("p", null, "\u062E\u062F\u0645\u0629 \u0645\u0635\u0645\u0645\u0629 \u0644\u0639\u0634\u0627\u0642 \u0627\u0644\u0645\u0634\u0627\u0647\u062F\u0629 \u0627\u0644\u062C\u0627\u062F\u0651\u064A\u0646 \u2014 \u0643\u0644 \u062A\u0641\u0635\u064A\u0644 \u0645\u0628\u0646\u064A \u062D\u0648\u0644 \u0627\u0644\u0627\u0633\u062A\u0642\u0631\u0627\u0631\u060C \u0627\u0644\u062C\u0648\u062F\u0629\u060C \u0648\u062A\u062C\u0631\u0628\u0629 \u062A\u0634\u062A\u063A\u0644 \u0645\u0646 \u0623\u0648\u0644 \u0645\u0631\u0629\u060C \u0623\u064A\u0646\u0645\u0627 \u0643\u0646\u062A \u0641\u064A \u0627\u0644\u0639\u0627\u0644\u0645.")), /*#__PURE__*/React.createElement("div", {
     className: "reasons"
@@ -182,6 +182,16 @@ function QuoteCard({
   }))));
 }
 function Quotes() {
+  const shots = [
+    '/lgoss/reviews/wa-11.jpg',
+    '/lgoss/reviews/wa-12.jpg',
+    '/lgoss/reviews/wa-13.jpg',
+    '/lgoss/reviews/wa-14.jpg',
+    '/lgoss/reviews/wa-15.jpg',
+    '/lgoss/reviews/wa-16.jpg',
+    '/lgoss/reviews/wa-17.jpg'
+  ];
+  const [active, setActive] = React.useState(null);
   return /*#__PURE__*/React.createElement("section", {
     className: "section",
     id: "quotes"
@@ -191,7 +201,7 @@ function Quotes() {
     className: "section-head reveal"
   }, /*#__PURE__*/React.createElement("div", {
     className: "section-kicker"
-  }, "\u0622\u0631\u0627\u0621 \u0627\u0644\u0645\u0634\u062A\u0631\u0643\u064A\u0646"), /*#__PURE__*/React.createElement("h2", null, "\u0623\u0643\u062B\u0631 \u0645\u0646 43,000 \u0645\u0634\u062A\u0631\u0643 \u064A\u062B\u0642\u0648\u0646 \u0628\u0646\u0627"), /*#__PURE__*/React.createElement("p", null, "\u0645\u0646 \u0627\u0644\u0645\u063A\u0631\u0628 \u0625\u0644\u0649 \u0623\u0648\u0631\u0648\u0628\u0627 \u0648\u0627\u0644\u062E\u0644\u064A\u062C \u2014 \u0647\u0630\u0627 \u0645\u0627 \u064A\u0642\u0648\u0644\u0647 \u0645\u0634\u062A\u0631\u0643\u0648\u0646\u0627 \u0641\u0639\u0644\u0627\u064B")), /*#__PURE__*/React.createElement("div", {
+  }, "\u0622\u0631\u0627\u0621 \u0627\u0644\u0645\u0634\u062A\u0631\u0643\u064A\u0646"), /*#__PURE__*/React.createElement("h2", null, "\u0645\u062D\u0627\u062F\u062B\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0639 \u0645\u0634\u062A\u0631\u0643\u064A\u0646\u0627"), /*#__PURE__*/React.createElement("p", null, "\u0644\u0642\u0637\u0627\u062A \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0648\u0627\u062A\u0633\u0627\u0628 \u2014 \u062B\u0642\u0629 \u0645\u062A\u0648\u0627\u0635\u0644\u0629 \u0645\u0639 \u0623\u0643\u062B\u0631 \u0645\u0646 43,000 \u0645\u0634\u062A\u0631\u0643")), /*#__PURE__*/React.createElement("div", {
     className: "rating-summary reveal"
   }, /*#__PURE__*/React.createElement("div", {
     className: "rating-big"
@@ -203,12 +213,26 @@ function Quotes() {
     key: n,
     name: "star"
   }))), /*#__PURE__*/React.createElement("span", null, "\u0645\u062A\u0648\u0633\u0637 \u062A\u0642\u064A\u064A\u0645 \u0623\u0643\u062B\u0631 \u0645\u0646 43,000 \u0645\u0634\u062A\u0631\u0643"))), /*#__PURE__*/React.createElement("div", {
-    className: "quotes-grid"
-  }, QUOTES.map((q, i) => /*#__PURE__*/React.createElement(QuoteCard, {
-    q: q,
-    key: i
-  })))));
+    className: "wa-grid"
+  }, shots.map((src, i) => /*#__PURE__*/React.createElement("figure", {
+    className: "wa-shot reveal",
+    key: src,
+    style: { animationDelay: (i * 80) + 'ms' },
+    onClick: () => setActive(src)
+  }, /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: "\u0645\u062D\u0627\u062F\u062B\u0629 \u0648\u0627\u062A\u0633\u0627\u0628",
+    loading: "lazy"
+  }), /*#__PURE__*/React.createElement("figcaption", {
+    className: "wa-shot-badge"
+  }, /*#__PURE__*/React.createElement(Icon, { name: "whatsapp" }), " \u0645\u062D\u0627\u062F\u062B\u0629 \u0645\u0648\u062B\u0651\u0642\u0629")))), active && /*#__PURE__*/React.createElement("div", {
+    className: "wa-lightbox",
+    onClick: () => setActive(null),
+    role: "button",
+    "aria-label": "\u0625\u063A\u0644\u0627\u0642"
+  }, /*#__PURE__*/React.createElement("img", { src: active, alt: "" }))));
 }
+
 function Faq() {
   const [open, setOpen] = React.useState(0);
   return /*#__PURE__*/React.createElement("section", {
@@ -272,7 +296,7 @@ function Footer() {
     onClick: () => setLegal('privacy')
   }, "\u0633\u064A\u0627\u0633\u0629 \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629")), /*#__PURE__*/React.createElement(PayMethods, {
     label: "\u0637\u0631\u0642 \u0627\u0644\u062F\u0641\u0639 \u0627\u0644\u0645\u062A\u0627\u062D\u0629"
-  }), /*#__PURE__*/React.createElement("p", null, "\xA9 2026 TVDYALEK \u2014 \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629")), legal && /*#__PURE__*/React.createElement(LegalModal, {
+  }), /*#__PURE__*/React.createElement("p", null, "\xA9 2026 LGOSS STORE \u2014 \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629")), legal && /*#__PURE__*/React.createElement(LegalModal, {
     doc: legal,
     onClose: () => setLegal(null)
   }));

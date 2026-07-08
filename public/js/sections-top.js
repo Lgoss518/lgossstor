@@ -1,6 +1,6 @@
 (function () {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-// TVDYALEK — top sections: Icon, Logo, Nav, Hero, Features
+// LGOSS STORE — top sections: Icon, Logo, Nav, Hero, Features
 const {
   I,
   FEATURES,
@@ -25,19 +25,16 @@ function Logo({
   small
 }) {
   return /*#__PURE__*/React.createElement("a", {
-    className: "logo",
+    className: "logo logo-img",
     href: "#top",
-    "aria-label": "TVDYALEK"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "logo-mark"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "play"
-  })), !small && /*#__PURE__*/React.createElement("span", {
-    className: "logo-name"
-  }, /*#__PURE__*/React.createElement("b", {
-    className: "grad-text"
-  }, "TVDYALEK"), /*#__PURE__*/React.createElement("span", null, "\u062A\u0644\u0641\u0627\u0632\u0643 .. \u0639\u0644\u0649 \u0637\u0631\u064A\u0642\u062A\u0643")));
+    "aria-label": "LGOSS STORE"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: "/lgoss/logo.png",
+    alt: "LGOSS STORE",
+    className: "logo-image"
+  }));
 }
+
 function Nav({
   onOrder
 }) {
@@ -78,7 +75,7 @@ function TvMock() {
     name: "play"
   })), /*#__PURE__*/React.createElement("b", {
     className: "grad-text"
-  }, "TVDYALEK"), /*#__PURE__*/React.createElement("span", {
+  }, "LGOSS STORE"), /*#__PURE__*/React.createElement("span", {
     className: "ui-top-icons"
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "search"
