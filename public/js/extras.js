@@ -186,15 +186,16 @@ function ScrollNudge({
     "aria-label": "\u0625\u063A\u0644\u0627\u0642"
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "close"
-  })), /*#__PURE__*/React.createElement("b", null, "\u0645\u0627 \u0632\u0644\u062A \u0645\u062A\u0631\u062F\u062F\u0627\u064B\u061F"), /*#__PURE__*/React.createElement("p", null, "\u062C\u0631\u0651\u0628 \u0627\u0644\u062E\u062F\u0645\u0629 \u0643\u0627\u0645\u0644\u0629 \u0644\u064A\u0648\u0645 \u0648\u0627\u062D\u062F \u0628\u0640 ", /*#__PURE__*/React.createElement("span", {
+  })), /*#__PURE__*/React.createElement("b", null, "\u0645\u0627 \u0632\u0644\u062A \u0645\u062A\u0631\u062F\u062F\u0627\u064B\u061F"), /*#__PURE__*/React.createElement("p", null, "\u062E\u0630 ", /*#__PURE__*/React.createElement("span", {
     className: "grad-text"
-  }, "\u0645\u062C\u0627\u0646\u0627\u064B"), " \u0641\u0642\u0637 \u2014 \u0628\u062F\u0648\u0646 \u0623\u064A \u0627\u0644\u062A\u0632\u0627\u0645."), /*#__PURE__*/React.createElement("button", {
+  }, "\u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629 \u0644\u0645\u062F\u0629 3 \u0633\u0627\u0639\u0627\u062A"), " \u2014 \u0628\u062F\u0648\u0646 \u0623\u064A \u0627\u0644\u062A\u0632\u0627\u0645 \u0648\u0628\u062F\u0648\u0646 \u062F\u0641\u0639."), /*#__PURE__*/React.createElement("button", {
     className: "btn btn-primary",
     onClick: () => {
       setShow(false);
       onOrder(window.TVD.TRIAL);
     }
-  }, "\u0627\u0637\u0644\u0628 \u062A\u062C\u0631\u0628\u0629 \u0627\u0644\u064A\u0648\u0645"));
+  }, "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629"));
+
 }
 
 /* ---------- Sports leagues logo strip ---------- */
