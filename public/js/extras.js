@@ -1,293 +1,173 @@
 (function () {
-// LGOSS STORE — extras: payment logos, legal modal, channel categories, scroll nudge, back-to-top
-const WA_NUMBER = '212714561749';
-const WA_LINK = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('مرحباً 👋 أريد الاشتراك في LGOSS STORE، هل يمكنكم مساعدتي؟');
+const h = React.createElement;
+const t = k => window.LANG.t(k);
+const useLang = window.useLang;
 
-/* ---------- Payment method (bank transfer only) ---------- */
-function PayLogos({
-  compact
-}) {
-  return /*#__PURE__*/React.createElement("div", {
-    className: 'pay-logos' + (compact ? ' pay-logos-sm' : ''),
-    "aria-label": "\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062F\u0641\u0639"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "pay-logo pay-logo-txt",
-    title: "\u062A\u062D\u0648\u064A\u0644 \u0628\u0646\u0643\u064A"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "bank"
-  }), " \u062A\u062D\u0648\u064A\u0644 \u0628\u0646\u0643\u064A"));
+const WA_NUMBER = '212638067762';
+function waLink() {
+  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('wa_msg'));
+}
+window.WA_NUMBER = WA_NUMBER;
+window.WA_LINK = waLink();
+
+/* Payment methods (bank transfer) */
+const PAY_METHODS = [
+  { src: 'tvdyalek/pay/baridbank.jpg', name: 'Barid Bank' },
+  { src: 'tvdyalek/pay/cih.jpg', name: 'CIH Bank' },
+  { src: 'tvdyalek/pay/cashplus.jpg', name: 'Cash Plus' },
+  { src: 'tvdyalek/pay/wafacash.jpg', name: 'Wafacash' },
+];
+function PayMethods({ label }) {
+  return h('div', { className: 'pay-methods-block' },
+    label && h('div', { className: 'pay-methods-label' }, label),
+    h('div', { className: 'pay-methods' },
+      PAY_METHODS.map(p => h('span', { className: 'pay-chip', key: p.name, title: p.name },
+        h('img', { src: p.src, alt: p.name, loading: 'lazy' })))));
 }
 
-/* ---------- Accepted payment methods (logos) ---------- */
-const PAY_METHODS = [{
-  src: 'tvdyalek/pay/baridbank.jpg',
-  name: 'Barid Bank'
-}, {
-  src: 'tvdyalek/pay/cih.jpg',
-  name: 'CIH Bank'
-}, {
-  src: 'tvdyalek/pay/cashplus.jpg',
-  name: 'Cash Plus'
-}, {
-  src: 'tvdyalek/pay/wafacash.jpg',
-  name: 'Wafacash'
-}];
-function PayMethods({
-  label
-}) {
-  return /*#__PURE__*/React.createElement("div", {
-    className: "pay-methods-block"
-  }, label && /*#__PURE__*/React.createElement("div", {
-    className: "pay-methods-label"
-  }, label), /*#__PURE__*/React.createElement("div", {
-    className: "pay-methods"
-  }, PAY_METHODS.map(p => /*#__PURE__*/React.createElement("span", {
-    className: "pay-chip",
-    key: p.name,
-    title: p.name
-  }, /*#__PURE__*/React.createElement("img", {
-    src: p.src,
-    alt: p.name,
-    loading: "lazy"
-  })))));
-}
-
-/* ---------- Legal modal (terms / refund / privacy) ---------- */
+/* Legal modal */
 const LEGAL = {
-  terms: {
-    title: 'شروط الاستخدام',
-    body: ['باشتراكك في خدمة LGOSS STORE فأنت توافق على هذه الشروط. الاشتراك شخصي ولا يجوز إعادة بيعه أو مشاركته خارج الأجهزة المسموح بها في باقتك.', 'تلتزم LGOSS STORE بتوفير الخدمة على مدار الساعة، مع إمكانية انقطاعات قصيرة للصيانة. في حال توقف الخدمة لأسباب تقنية من جهتنا لمدة تتجاوز 48 ساعة، يتم تعويض المدة في اشتراكك.', 'الأسعار المعروضة نهائية وتُدفع مرة واحدة عن مدة الاشتراك — لا يوجد أي تجديد تلقائي أو رسوم خفية.', 'يحق لنا إيقاف أي اشتراك يُستخدم بشكل مسيء (إعادة البث، البيع، محاولات الاختراق) دون تعويض.']
+  fr: {
+    terms: { title: 'Conditions d\'utilisation', body: [
+      'En vous abonnant à LGOSS STORE, vous acceptez ces conditions. L\'abonnement est personnel et ne peut être revendu ou partagé au-delà des appareils autorisés.',
+      'LGOSS STORE s\'engage à fournir le service 24h/24, avec possibles interruptions courtes pour maintenance. En cas d\'arrêt technique de notre fait supérieur à 48h, la durée est compensée sur votre abonnement.',
+      'Les prix affichés sont définitifs et payés en une fois — pas de renouvellement automatique, pas de frais cachés.',
+      'Nous nous réservons le droit de suspendre tout abonnement utilisé de façon abusive, sans compensation.',
+    ]},
+    refund: { title: 'Politique de remboursement', body: [
+      'Garantie de remboursement complet sous 2 jours à compter de l\'activation sur les offres 3 mois et plus, si le service ne vous satisfait pas.',
+      'Pour demander un remboursement, contactez-nous sur WhatsApp avec votre numéro de commande. Le montant est renvoyé sous 3 à 5 jours ouvrés.',
+      'L\'offre mensuelle n\'est pas remboursable étant donné sa courte durée.',
+      'En cas de problème technique, contactez d\'abord le support — la plupart des soucis sont résolus en minutes.',
+    ]},
+    privacy: { title: 'Politique de confidentialité', body: [
+      'Nous collectons le strict minimum d\'informations nécessaires à l\'activation : nom et numéro WhatsApp.',
+      'Les infos de paiement passent par des systèmes chiffrés — nous ne stockons aucun numéro de carte.',
+      'Vos données ne sont partagées avec aucun tiers et servent uniquement à la gestion de votre abonnement.',
+      'Vous pouvez demander la suppression de vos données à tout moment via WhatsApp.',
+    ]},
   },
-  refund: {
-    title: 'سياسة الاسترداد',
-    body: ['نوفر ضمان استرداد كامل خلال يومين من تاريخ التفعيل على باقات 3 أشهر فما فوق، إذا لم تكن راضياً عن الخدمة لأي سبب.', 'لطلب الاسترداد، تواصل معنا عبر واتساب مع ذكر رقم طلبك. تتم إعادة المبلغ بنفس طريقة الدفع خلال 3 إلى 5 أيام عمل.', 'تجربة اليوم الواحد والباقة الشهرية غير قابلة للاسترداد نظراً لطبيعتها التجريبية وثمنها الرمزي.', 'في حال وجود مشكلة تقنية، ننصح بالتواصل مع الدعم أولاً — أغلب المشاكل تُحل في دقائق.']
+  ar: {
+    terms: { title: 'شروط الاستخدام', body: [
+      'باشتراكك في خدمة LGOSS STORE فأنت توافق على هذه الشروط. الاشتراك شخصي ولا يجوز إعادة بيعه أو مشاركته خارج الأجهزة المسموح بها.',
+      'تلتزم LGOSS STORE بتوفير الخدمة على مدار الساعة، مع إمكانية انقطاعات قصيرة للصيانة. في حال توقف الخدمة لأسباب تقنية من جهتنا لمدة تتجاوز 48 ساعة، يتم تعويض المدة في اشتراكك.',
+      'الأسعار المعروضة نهائية وتُدفع مرة واحدة — لا يوجد أي تجديد تلقائي أو رسوم خفية.',
+      'يحق لنا إيقاف أي اشتراك يُستخدم بشكل مسيء دون تعويض.',
+    ]},
+    refund: { title: 'سياسة الاسترداد', body: [
+      'نوفر ضمان استرداد كامل خلال يومين من تاريخ التفعيل على باقات 3 أشهر فما فوق، إذا لم تكن راضياً عن الخدمة.',
+      'لطلب الاسترداد، تواصل معنا عبر واتساب مع ذكر رقم طلبك. تتم إعادة المبلغ خلال 3 إلى 5 أيام عمل.',
+      'الباقة الشهرية غير قابلة للاسترداد نظراً لمدتها القصيرة.',
+      'في حال وجود مشكلة تقنية، ننصح بالتواصل مع الدعم أولاً.',
+    ]},
+    privacy: { title: 'سياسة الخصوصية', body: [
+      'نجمع الحد الأدنى من المعلومات اللازمة لتفعيل اشتراكك: الاسم ورقم الواتساب.',
+      'معلومات الدفع تتم معالجتها عبر بوابات دفع مشفّرة — نحن لا نخزن أرقام البطاقات.',
+      'لا نشارك بياناتك مع أي طرف ثالث.',
+      'يمكنك في أي وقت طلب حذف بياناتك نهائياً بمراسلتنا على واتساب.',
+    ]},
   },
-  privacy: {
-    title: 'سياسة الخصوصية',
-    body: ['نجمع الحد الأدنى من المعلومات اللازمة لتفعيل اشتراكك: الاسم ورقم الواتساب. لا نطلب أبداً معلومات حساسة غير ضرورية.', 'معلومات الدفع تتم معالجتها عبر بوابات دفع مشفّرة وآمنة — نحن لا نخزن أرقام البطاقات البنكية إطلاقاً.', 'لا نشارك بياناتك مع أي طرف ثالث، ولا نستخدمها إلا للتواصل معك بخصوص اشتراكك.', 'يمكنك في أي وقت طلب حذف بياناتك نهائياً بمراسلتنا على واتساب.']
-  }
+  en: {
+    terms: { title: 'Terms of use', body: [
+      'By subscribing to LGOSS STORE you agree to these terms. The subscription is personal and cannot be resold or shared beyond authorized devices.',
+      'LGOSS STORE commits to providing the service 24/7, with possible short maintenance interruptions. If technical downtime on our side exceeds 48h, the time is compensated on your subscription.',
+      'Prices shown are final and paid once — no auto-renewal, no hidden fees.',
+      'We reserve the right to suspend any abused subscription without compensation.',
+    ]},
+    refund: { title: 'Refund policy', body: [
+      'Full refund guarantee within 2 days from activation on 3-month plans and up, if the service does not satisfy.',
+      'To request a refund, contact us on WhatsApp with your order number. Refund is processed within 3 to 5 business days.',
+      'The monthly plan is non-refundable given its short duration.',
+      'In case of technical issue, contact support first — most issues are resolved in minutes.',
+    ]},
+    privacy: { title: 'Privacy policy', body: [
+      'We collect the minimum information needed to activate your subscription: name and WhatsApp number.',
+      'Payment info is processed through encrypted gateways — we never store card numbers.',
+      'Your data is not shared with any third party.',
+      'You can request full deletion of your data anytime via WhatsApp.',
+    ]},
+  },
 };
-function LegalModal({
-  doc,
-  onClose
-}) {
-  const d = LEGAL[doc];
+
+function LegalModal({ doc, onClose }) {
+  useLang();
+  const l = window.LANG.get();
+  const d = (LEGAL[l] || LEGAL.fr)[doc];
   React.useEffect(() => {
-    const onKey = e => {
-      if (e.key === 'Escape') onClose();
-    };
+    const onKey = e => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
   if (!d) return null;
-  return /*#__PURE__*/React.createElement("div", {
-    className: "modal-veil",
-    onClick: e => {
-      if (e.target === e.currentTarget) onClose();
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "modal",
-    role: "dialog",
-    "aria-modal": "true"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "modal-head"
-  }, /*#__PURE__*/React.createElement("h3", null, d.title), /*#__PURE__*/React.createElement("button", {
-    className: "modal-close",
-    onClick: onClose,
-    "aria-label": "\u0625\u063A\u0644\u0627\u0642"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "close"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "modal-body legal-body"
-  }, d.body.map((p, i) => /*#__PURE__*/React.createElement("p", {
-    key: i
-  }, p)), /*#__PURE__*/React.createElement("p", {
-    className: "legal-note"
-  }, "\u0622\u062E\u0631 \u062A\u062D\u062F\u064A\u062B: \u064A\u0648\u0646\u064A\u0648 2026 \u2014 \u0644\u0623\u064A \u0627\u0633\u062A\u0641\u0633\u0627\u0631\u060C \u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633\u0627\u0628."))));
+  return h('div', { className: 'modal-veil', onClick: e => { if (e.target === e.currentTarget) onClose(); } },
+    h('div', { className: 'modal', role: 'dialog', 'aria-modal': 'true' },
+      h('div', { className: 'modal-head' },
+        h('h3', null, d.title),
+        h('button', { className: 'modal-close', onClick: onClose, 'aria-label': t('close') },
+          h(window.Icon, { name: 'close' }))),
+      h('div', { className: 'modal-body legal-body' },
+        d.body.map((p, i) => h('p', { key: i }, p)))));
 }
 
-/* ---------- Channel categories breakdown ---------- */
 function ChannelCats() {
-  // Counts add up to the headline totals used across the site:
-  // channels 12k+40k+3k+5k = 60,000 · VOD 70k+50k = 120,000
-  const cats = [{
-    icon: 'trophy',
-    num: '+12,000',
-    label: 'قناة رياضية مباشرة'
-  }, {
-    icon: 'tv',
-    num: '+40,000',
-    label: 'قناة عربية وعالمية'
-  }, {
-    icon: 'kids',
-    num: '+3,000',
-    label: 'قناة أطفال وعائلة'
-  }, {
-    icon: 'shield',
-    num: '+5,000',
-    label: 'قناة أخبار ووثائقيات'
-  }, {
-    icon: 'film',
-    num: '+70,000',
-    label: 'فيلم ومحتوى سينمائي'
-  }, {
-    icon: 'series',
-    num: '+50,000',
-    label: 'حلقة مسلسلات وعروض'
-  }];
-  return /*#__PURE__*/React.createElement("div", {
-    className: "wrap"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "chan-cats reveal"
-  }, cats.map(c => /*#__PURE__*/React.createElement("div", {
-    className: "chan-cat",
-    key: c.label
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "chan-cat-ic"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: c.icon
-  })), /*#__PURE__*/React.createElement("b", {
-    className: "chan-cat-num"
-  }, c.num), /*#__PURE__*/React.createElement("span", {
-    className: "chan-cat-label"
-  }, c.label)))), /*#__PURE__*/React.createElement("div", {
-    className: "chan-cats-note"
-  }, "\u0643\u0644 \u0627\u0644\u062A\u0635\u0646\u064A\u0641\u0627\u062A \u0645\u062A\u0648\u0641\u0631\u0629 \u0641\u064A \u062C\u0645\u064A\u0639 \u0627\u0644\u0628\u0627\u0642\u0627\u062A \u2014 \u0628\u062F\u0648\u0646 \u0623\u064A \u0632\u064A\u0627\u062F\u0629 \u0641\u064A \u0627\u0644\u0633\u0639\u0631"));
+  useLang();
+  const cats = [
+    { icon: 'trophy', num: '+12,000', k: 'cc1' },
+    { icon: 'tv', num: '+40,000', k: 'cc2' },
+    { icon: 'kids', num: '+3,000', k: 'cc3' },
+    { icon: 'shield', num: '+5,000', k: 'cc4' },
+    { icon: 'film', num: '+70,000', k: 'cc5' },
+    { icon: 'series', num: '+50,000', k: 'cc6' },
+  ];
+  return h('div', { className: 'wrap' },
+    h('div', { className: 'chan-cats reveal' },
+      cats.map(c => h('div', { className: 'chan-cat', key: c.k },
+        h('span', { className: 'chan-cat-ic' }, h(window.Icon, { name: c.icon })),
+        h('b', { className: 'chan-cat-num' }, c.num),
+        h('span', { className: 'chan-cat-label' }, t(c.k))))),
+    h('div', { className: 'chan-cats-note' }, t('cc_note'))
+  );
 }
 
-/* ---------- Scroll-triggered trial nudge (once per session) ---------- */
-function ScrollNudge({
-  onOrder
-}) {
-  const [show, setShow] = React.useState(false);
-  React.useEffect(() => {
-    if (sessionStorage.getItem('tvd_nudge_v1')) return;
-    const target = document.getElementById('content');
-    if (!target) return;
-    const onScroll = () => {
-      if (window.scrollY > target.offsetTop) {
-        sessionStorage.setItem('tvd_nudge_v1', '1');
-        setShow(true);
-        window.removeEventListener('scroll', onScroll);
-      }
-    };
-    window.addEventListener('scroll', onScroll, {
-      passive: true
-    });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-  if (!show) return null;
-  return /*#__PURE__*/React.createElement("div", {
-    className: "nudge",
-    role: "status"
-  }, /*#__PURE__*/React.createElement("button", {
-    className: "nudge-close",
-    onClick: () => setShow(false),
-    "aria-label": "\u0625\u063A\u0644\u0627\u0642"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "close"
-  })), /*#__PURE__*/React.createElement("b", null, "\u0645\u0627 \u0632\u0644\u062A \u0645\u062A\u0631\u062F\u062F\u0627\u064B\u061F"), /*#__PURE__*/React.createElement("p", null, "\u062E\u0630 ", /*#__PURE__*/React.createElement("span", {
-    className: "grad-text"
-  }, "\u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629 \u0644\u0645\u062F\u0629 3 \u0633\u0627\u0639\u0627\u062A"), " \u2014 \u0628\u062F\u0648\u0646 \u0623\u064A \u0627\u0644\u062A\u0632\u0627\u0645 \u0648\u0628\u062F\u0648\u0646 \u062F\u0641\u0639."), /*#__PURE__*/React.createElement("button", {
-    className: "btn btn-primary",
-    onClick: () => {
-      setShow(false);
-      onOrder(window.TVD.TRIAL);
-    }
-  }, "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629"));
-
-}
-
-/* ---------- Sports leagues logo strip ---------- */
 function LeagueLogos() {
-  const logos = [{
-    src: 'tvdyalek/logos/league-b.webp',
-    name: 'Premier League'
-  }, {
-    src: 'tvdyalek/logos/laliga.svg',
-    name: 'LaLiga'
-  }, {
-    src: 'tvdyalek/logos/champions-league.png',
-    name: 'UEFA Champions League'
-  }, {
-    src: 'tvdyalek/logos/europa-league.png',
-    name: 'UEFA Europa League'
-  }, {
-    src: 'tvdyalek/logos/conference-league.png',
-    name: 'UEFA Conference League'
-  }, {
-    src: 'tvdyalek/logos/bundesliga.webp',
-    name: 'Bundesliga'
-  }, {
-    src: 'tvdyalek/logos/ligue1.png',
-    name: 'Ligue 1'
-  }, {
-    src: 'tvdyalek/logos/nba.webp',
-    name: 'NBA'
-  }];
-  return /*#__PURE__*/React.createElement("section", {
-    className: "section leagues",
-    id: "leagues"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "wrap"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "leagues-kicker reveal"
-  }, "\u0623\u0642\u0648\u0649 \u0627\u0644\u0628\u0637\u0648\u0644\u0627\u062A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0629 \u0641\u064A \u0645\u0643\u0627\u0646 \u0648\u0627\u062D\u062F"), /*#__PURE__*/React.createElement("div", {
-    className: "leagues-row reveal"
-  }, logos.map(l => /*#__PURE__*/React.createElement("span", {
-    className: "league-logo",
-    key: l.name,
-    title: l.name
-  }, /*#__PURE__*/React.createElement("img", {
-    src: l.src,
-    alt: l.name,
-    loading: "lazy",
-    onError: e => {
-      e.currentTarget.closest('.league-logo').style.display = 'none';
-    }
-  }))))));
+  useLang();
+  const logos = [
+    { src: 'tvdyalek/logos/league-b.webp', name: 'Premier League' },
+    { src: 'tvdyalek/logos/laliga.svg', name: 'LaLiga' },
+    { src: 'tvdyalek/logos/champions-league.png', name: 'UEFA Champions League' },
+    { src: 'tvdyalek/logos/europa-league.png', name: 'UEFA Europa League' },
+    { src: 'tvdyalek/logos/conference-league.png', name: 'UEFA Conference League' },
+    { src: 'tvdyalek/logos/bundesliga.webp', name: 'Bundesliga' },
+    { src: 'tvdyalek/logos/ligue1.png', name: 'Ligue 1' },
+    { src: 'tvdyalek/logos/nba.webp', name: 'NBA' },
+  ];
+  return h('section', { className: 'section leagues', id: 'leagues' },
+    h('div', { className: 'wrap' },
+      h('div', { className: 'leagues-kicker reveal' }, t('leagues_kicker')),
+      h('div', { className: 'leagues-row reveal' },
+        logos.map(l => h('span', { className: 'league-logo', key: l.name, title: l.name },
+          h('img', { src: l.src, alt: l.name, loading: 'lazy',
+            onError: e => { e.currentTarget.closest('.league-logo').style.display = 'none'; } }))))));
 }
 
-/* ---------- Back to top ---------- */
 function BackToTop() {
+  useLang();
   const [on, setOn] = React.useState(false);
   React.useEffect(() => {
     const onScroll = () => setOn(window.scrollY > 900);
-    window.addEventListener('scroll', onScroll, {
-      passive: true
-    });
+    window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  return /*#__PURE__*/React.createElement("button", {
+  return h('button', {
     className: 'to-top' + (on ? ' on' : ''),
-    onClick: () => window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    }),
-    "aria-label": "\u0627\u0644\u0639\u0648\u062F\u0629 \u0625\u0644\u0649 \u0627\u0644\u0623\u0639\u0644\u0649",
-    title: "\u0627\u0644\u0639\u0648\u062F\u0629 \u0625\u0644\u0649 \u0627\u0644\u0623\u0639\u0644\u0649"
-  }, /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "2.4",
-    strokeLinecap: "round",
-    strokeLinejoin: "round"
-  }, /*#__PURE__*/React.createElement("path", {
-    d: "m5 14 7-7 7 7"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M12 7v13"
-  })));
+    onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+    'aria-label': t('back_top'), title: t('back_top'),
+  },
+    h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '2.4', strokeLinecap: 'round', strokeLinejoin: 'round' },
+      h('path', { d: 'm5 14 7-7 7 7' }),
+      h('path', { d: 'M12 7v13' })));
 }
-Object.assign(window, {
-  PayLogos,
-  PayMethods,
-  LegalModal,
-  ChannelCats,
-  ScrollNudge,
-  BackToTop,
-  WA_LINK,
-  LeagueLogos
-});
+
+Object.assign(window, { PayMethods, LegalModal, ChannelCats, BackToTop, LeagueLogos });
 })();
