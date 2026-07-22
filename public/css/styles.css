@@ -1263,3 +1263,75 @@ button { font-family: inherit; cursor: pointer; }
   .wa-shot img { height: 320px; }
   .logo-image { height: 44px; }
 }
+
+/* ================= LGOSS: Language switcher + responsive + burger ================= */
+.nav-inner { display: flex; align-items: center; gap: 16px; }
+.nav-right { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
+.lang-switch { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: inherit; cursor: pointer; font-weight: 600; font-size: 13px; }
+.lang-btn:hover { background: rgba(255,255,255,.1); }
+.lang-menu { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; background: #171310; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 6px; min-width: 150px; z-index: 60; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+.lang-opt { display: block; width: 100%; text-align: start; padding: 8px 12px; background: transparent; border: 0; color: inherit; cursor: pointer; border-radius: 8px; font-size: 13px; }
+.lang-opt:hover { background: rgba(255,255,255,.08); }
+.lang-opt.on { background: color-mix(in oklab, var(--accent) 25%, transparent); color: var(--accent-soft); }
+
+.nav-burger { display: none; flex-direction: column; gap: 4px; background: transparent; border: 0; padding: 8px; cursor: pointer; }
+.nav-burger span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+
+@media (max-width: 900px) {
+  .nav-links { position: fixed; inset: 64px 0 auto 0; background: #100c09; flex-direction: column; padding: 20px; gap: 14px; border-bottom: 1px solid rgba(255,255,255,.08); transform: translateY(-120%); transition: transform .25s ease; z-index: 40; display: flex; }
+  .nav-links.nav-open { transform: translateY(0); }
+  .nav-links a { padding: 10px 4px; font-size: 16px; }
+  .nav-burger { display: flex; }
+  .btn-nav { display: none; }
+  .nav-right { gap: 6px; }
+}
+
+/* Responsive: hero */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr !important; gap: 32px; }
+  .hero h1 { font-size: clamp(28px, 7vw, 44px) !important; line-height: 1.15; }
+  .hero-sub { font-size: 15px; }
+  .tv { transform: scale(.85); transform-origin: center top; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr) !important; gap: 12px; }
+  .hero-badges { flex-wrap: wrap; gap: 8px; }
+  .hero-badge { font-size: 12px; padding: 6px 10px; }
+}
+
+/* Plans grid responsive */
+@media (max-width: 1080px) { .plans { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 640px) { .plans { grid-template-columns: 1fr !important; } }
+
+/* Features/reasons/devices grids responsive */
+@media (max-width: 900px) {
+  .features, .reasons { grid-template-columns: repeat(2, 1fr) !important; }
+  .devices-grid { grid-template-columns: 1fr !important; gap: 32px; }
+}
+@media (max-width: 560px) {
+  .features, .reasons { grid-template-columns: 1fr !important; }
+  .device-list { grid-template-columns: repeat(2, 1fr) !important; }
+  .how { grid-template-columns: 1fr !important; }
+  .duo { grid-template-columns: 1fr !important; }
+  .chan-cats { grid-template-columns: repeat(2, 1fr) !important; }
+  .section { padding: 44px 0; }
+  .section-head h2, .cta-band h2 { font-size: clamp(22px, 6vw, 30px); }
+  .wa-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .footer-inner { flex-direction: column; text-align: center; gap: 18px; }
+}
+
+/* Fluid wrap padding */
+.wrap { padding-inline: clamp(16px, 4vw, 32px); }
+
+/* Sticky CTA and WhatsApp float: don't overlap on mobile */
+@media (max-width: 640px) {
+  .wa-float { inset-block-end: 88px !important; }
+  .to-top { inset-block-end: 152px !important; }
+}
+
+/* Ensure LTR alignment for FR/EN */
+html[dir="ltr"] .nav-right { margin-inline-start: auto; }
+html[dir="ltr"] .lang-menu { text-align: left; }
+
+/* Plan price: hide bare "درهم"/currency label since price already contains it */
+.plan-price span:not(.grad-text) { display: none; }
+.duo-price span:not(.grad-text) { display: none; }
