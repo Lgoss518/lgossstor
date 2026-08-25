@@ -22,7 +22,8 @@ function App() {
     const root = document.documentElement;
     root.dataset.theme = 'gold';
     root.style.setProperty('--radius', '16px');
-    root.style.setProperty('--font-head', "'Changa', sans-serif");
+    root.style.setProperty('--font-head', "'Inter', 'Almarai', sans-serif");
+    root.style.setProperty('--font-body', "'Inter', 'Almarai', sans-serif");
   }, []);
 
   const openOrder = plan => {

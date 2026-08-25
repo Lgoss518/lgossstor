@@ -2,8 +2,9 @@
 
 :root {
   --radius: 16px;
-  --font-head: 'Changa', sans-serif;
-  --font-body: 'Almarai', sans-serif;
+  --font-head: 'Inter', 'Almarai', sans-serif;
+  --font-body: 'Inter', 'Almarai', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Almarai', monospace;
   --max-w: 1180px;
 }
 
@@ -1345,6 +1346,10 @@ a[href*="lovable.dev"], [data-lovable-badge], [class*="lovable-badge"] { display
 .plan.featured { background: linear-gradient(160deg, rgba(220,168,42,.16), rgba(255,255,255,.025)); }
 .plan-price b { letter-spacing: -.045em; }
 .lang-btn { min-width: 72px; justify-content: center; }
+.section-kicker, .hero-kicker, .plan-flag, .plan-note, .ui-badge { font-family: var(--font-mono); letter-spacing: .08em; }
+html[lang="ar"] .section-kicker, html[lang="ar"] .hero-kicker, html[lang="ar"] .plan-flag, html[lang="ar"] .plan-note { letter-spacing: 0; }
+h1, h2 { letter-spacing: -.045em; line-height: 1.08; }
+html[lang="ar"] h1, html[lang="ar"] h2 { letter-spacing: 0; line-height: 1.25; }
 
 @media (max-width: 720px) {
   .container { padding-inline: 18px; }
