@@ -2,27 +2,28 @@
 
 :root {
   --radius: 16px;
-  --font-head: 'Changa', sans-serif;
-  --font-body: 'Almarai', sans-serif;
+  --font-head: 'Inter', 'Almarai', sans-serif;
+  --font-body: 'Inter', 'Almarai', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Almarai', monospace;
   --max-w: 1180px;
 }
 
 /* ---------- Themes ---------- */
 :root[data-theme="gold"] {
-  --bg: #0b0908;
-  --bg-2: #120e0a;
-  --surface: #181209;
-  --surface-2: #1f1810;
-  --line: rgba(220, 168, 42, 0.16);
-  --line-strong: rgba(220, 168, 42, 0.38);
-  --accent: #dca82a;
-  --accent-soft: #f5d265;
-  --accent-deep: #8a6716;
-  --on-accent: #1a1204;
-  --ink: #f5efe2;
-  --muted: #b0a48c;
-  --grad: linear-gradient(135deg, #f7d877 0%, #dca82a 45%, #946f1c 100%);
-  --glow: rgba(220, 168, 42, 0.14);
+  --bg: #07080a;
+  --bg-2: #0b0c0f;
+  --surface: #111318;
+  --surface-2: #17191f;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(201, 168, 76, 0.38);
+  --accent: #c9a84c;
+  --accent-soft: #f5d78e;
+  --accent-deep: #8f722c;
+  --on-accent: #08090b;
+  --ink: #f7f7f5;
+  --muted: #93959c;
+  --grad: linear-gradient(135deg, #c9a84c 0%, #f5d78e 52%, #c9a84c 100%);
+  --glow: rgba(201, 168, 76, 0.18);
 }
 :root[data-theme="red"] {
   --bg: #0c0707;
@@ -1335,3 +1336,50 @@ html[dir="ltr"] .lang-menu { text-align: left; }
 /* Plan price: hide bare "درهم"/currency label since price already contains it */
 .plan-price span:not(.grad-text) { display: none; }
 .duo-price span:not(.grad-text) { display: none; }
+
+/* Premium, concise conversion flow */
+html { scroll-behavior: smooth; }
+body { background: #07080a; }
+a[href*="lovable.dev"], [data-lovable-badge], [class*="lovable-badge"] { display: none !important; }
+.plans { align-items: stretch; }
+.plan { background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); border-color: rgba(245,210,101,.13); }
+.plan.featured { background: linear-gradient(160deg, rgba(220,168,42,.16), rgba(255,255,255,.025)); }
+.plan-price b { letter-spacing: -.045em; }
+.lang-btn { min-width: 72px; justify-content: center; }
+.section-kicker, .hero-kicker, .plan-flag, .plan-note, .ui-badge { font-family: var(--font-mono); letter-spacing: .08em; }
+html[lang="ar"] .section-kicker, html[lang="ar"] .hero-kicker, html[lang="ar"] .plan-flag, html[lang="ar"] .plan-note { letter-spacing: 0; }
+h1, h2 { letter-spacing: -.045em; line-height: 1.08; }
+html[lang="ar"] h1, html[lang="ar"] h2 { letter-spacing: 0; line-height: 1.25; }
+
+/* Same high-contrast visual language as strongiptv */
+h1 { font-weight: 900; color: #fff; }
+h2 { font-weight: 800; color: #fff; }
+h3, h4 { font-weight: 700; color: #fff; }
+.hero h1 { font-weight: 900; letter-spacing: -.06em; line-height: .98; }
+.hero-sub, .section-head p, .showcase-copy, .feature p, .reason p, .step p { color: var(--muted); }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.btn-primary { color: #090a0c; font-weight: 800; box-shadow: 0 14px 44px -16px rgba(245,215,142,.55); }
+.btn-ghost { color: #fff; border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.035); }
+.nav { background: rgba(7,8,10,.82); border-color: rgba(255,255,255,.08); }
+.promo { background: #0b0c0f; color: var(--accent-soft); border-color: rgba(201,168,76,.16); }
+.section-head h2, .pricing-head h2 { max-width: 820px; }
+.plan h3 { font-weight: 800; color: #fff; }
+.plan-price b { color: #fff; font-weight: 900; }
+.plan.featured .plan-price b { background: var(--grad); -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.feature, .reason, .step, .faq-item, .device { background: rgba(255,255,255,.025); border-color: rgba(255,255,255,.08); }
+.footer { background: #07080a; border-color: rgba(255,255,255,.08); }
+
+@media (max-width: 720px) {
+  .container { padding-inline: 18px; }
+  section { padding-block: 68px; }
+  .hero { min-height: auto; padding-top: 112px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(42px, 12vw, 60px); line-height: 1.02; }
+  .hero-sub { font-size: 16px; line-height: 1.7; }
+  .plans { grid-template-columns: 1fr; gap: 14px; }
+  .plan { padding: 24px 20px; border-radius: 20px; }
+  .plan.featured { transform: none; order: -1; }
+  .plan-price b { font-size: 48px; }
+  .lang-menu { position: fixed; top: 72px; left: 16px; right: 16px; min-width: 0; }
+  .show-grid, .device-grid, .steps { gap: 12px; }
+  .sticky-cta { bottom: max(10px, env(safe-area-inset-bottom)); left: 10px; right: 10px; border-radius: 16px; }
+}

@@ -23,7 +23,7 @@ const HTML = `<!DOCTYPE html><html dir="ltr" lang="fr" data-theme="gold"><head>
 <link rel="icon" type="image/png" href="/lgoss/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Changa:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 <script src="/js/react.production.min.js"></script>
 <script src="/js/react-dom.production.min.js"></script>
@@ -38,6 +38,16 @@ const HTML = `<!DOCTYPE html><html dir="ltr" lang="fr" data-theme="gold"><head>
 <script src="/js/extras.js"></script>
 <script src="/js/sections-mid.js"></script>
 <script src="/js/app.js"></script>
+<script>
+(() => {
+  const clean = () => document.querySelectorAll('a,button,div').forEach((el) => {
+    const text = (el.textContent || '').trim().toLowerCase();
+    if (text === 'edit with lovable' || (el.tagName === 'A' && el.href && el.href.includes('lovable.dev'))) el.remove();
+  });
+  clean();
+  new MutationObserver(clean).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body></html>`;
 
 export const Route = createFileRoute("/")({

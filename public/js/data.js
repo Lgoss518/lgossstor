@@ -36,9 +36,9 @@
 
   // Pricing per language / currency
   const PRICING = {
-    ar: { symbol: 'DH', pos: 'suffix', prices: { m1: 90, m3: 200, m6: 300, m12: 350 } },
-    fr: { symbol: '€',  pos: 'suffix', prices: { m1: 9,  m3: 20,  m6: 30,  m12: 35 } },
-    en: { symbol: '$',  pos: 'prefix', prices: { m1: 9.60, m3: 21.33, m6: 31.99, m12: 37.32 } },
+    ar: { symbol: '€', pos: 'suffix', prices: { m1: 10, m3: 25, m6: 35, m12: 45 } },
+    fr: { symbol: '€', pos: 'suffix', prices: { m1: 10, m3: 25, m6: 35, m12: 45 } },
+    en: { symbol: '€', pos: 'suffix', prices: { m1: 10, m3: 25, m6: 35, m12: 45 } },
   };
 
   function fmtPrice(lang, key) {
@@ -108,7 +108,7 @@
       pricing_kicker: 'Offres & tarifs', pricing_title: 'Choisissez l\'offre qui vous convient',
       pricing_text: 'Paiement en une fois — sans reconduction automatique, sans frais cachés.',
       plan_1m: '1 mois', plan_3m: '3 mois', plan_6m: '6 mois', plan_12m: '12 mois',
-      save_28: 'Économisez 26%', save_44: 'Économisez 44%', save_67: 'Économisez 68% — Meilleure valeur',
+      save_28: 'Économisez 17%', save_44: 'Économisez 42%', save_67: 'Économisez 63% — Meilleure valeur',
       plan_flag: 'Le plus demandé', plan_order: 'Choisir cette offre',
       devices_kicker: 'Installation', devices_title: 'Trois étapes et vous êtes prêt',
       step1_t: 'Choisissez votre offre', step1_x: 'Sélectionnez la durée qui vous convient et validez votre commande en moins de 2 minutes.',
@@ -186,7 +186,7 @@
       pricing_kicker: 'الباقات والأسعار', pricing_title: 'اختر الباقة المناسبة لك',
       pricing_text: 'جميع الأسعار بالدرهم المغربي، تُدفع مرة واحدة — بدون تجديد تلقائي.',
       plan_1m: 'شهر واحد', plan_3m: '3 أشهر', plan_6m: '6 أشهر', plan_12m: '12 شهراً',
-      save_28: 'وفّر 26%', save_44: 'وفّر 44%', save_67: 'وفّر 68% — الأفضل قيمة',
+      save_28: 'وفّر 17%', save_44: 'وفّر 42%', save_67: 'وفّر 63% — الأفضل قيمة',
       plan_flag: 'الأكثر طلباً', plan_order: 'اطلب هذه الباقة',
       devices_kicker: 'طريقة التشغيل', devices_title: 'ثلاث خطوات.. وتبدأ المشاهدة',
       step1_t: 'اختر باقتك وأتمم الطلب', step1_x: 'حدّد المدة المناسبة وأكمل عملية الشراء في أقل من دقيقتين.',
@@ -264,7 +264,7 @@
       pricing_kicker: 'Plans & pricing', pricing_title: 'Choose the plan that fits you',
       pricing_text: 'One-time payment — no auto-renewal, no hidden fees.',
       plan_1m: '1 month', plan_3m: '3 months', plan_6m: '6 months', plan_12m: '12 months',
-      save_28: 'Save 26%', save_44: 'Save 44%', save_67: 'Save 68% — Best value',
+      save_28: 'Save 17%', save_44: 'Save 42%', save_67: 'Save 63% — Best value',
       plan_flag: 'Most popular', plan_order: 'Choose this plan',
       devices_kicker: 'How it works', devices_title: 'Three steps and you\'re ready',
       step1_t: 'Choose your plan', step1_x: 'Pick the duration that suits you and check out in less than 2 minutes.',
@@ -369,8 +369,8 @@
   ];
 
   const STATS_META = [
-    { num: '+60,000', key: 'stat_ch' },
-    { num: '+120,000', key: 'stat_vod' },
+    { num: '+55,000', key: 'stat_ch' },
+    { num: '+200,000', key: 'stat_vod' },
     { num: '99.9%', key: 'stat_uptime' },
     { num: '24/7', key: 'stat_support' },
   ];

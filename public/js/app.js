@@ -22,12 +22,20 @@ function App() {
     const root = document.documentElement;
     root.dataset.theme = 'gold';
     root.style.setProperty('--radius', '16px');
-    root.style.setProperty('--font-head', "'Changa', sans-serif");
+    root.style.setProperty('--font-head', "'Inter', 'Almarai', sans-serif");
+    root.style.setProperty('--font-body', "'Inter', 'Almarai', sans-serif");
   }, []);
 
   const openOrder = plan => {
-    const q = plan && plan.id ? '?plan=' + encodeURIComponent(plan.id) : '';
-    window.location.href = 'checkout.html' + q;
+    const lang = window.LANG.get();
+    const name = plan && plan.name ? plan.name : '';
+    const price = plan && plan.key ? window.LANG.price(plan.key) : '';
+    const messages = {
+      fr: `Bonjour ! Je souhaite choisir l'offre ${name} à ${price}. Pouvez-vous m'aider ?`,
+      ar: `مرحباً، أريد الاشتراك في باقة ${name} بسعر ${price}. هل يمكنكم مساعدتي؟`,
+      en: `Hello! I'd like to choose the ${name} plan at ${price}. Can you help me?`,
+    };
+    window.open(`https://wa.me/212638067762?text=${encodeURIComponent(messages[lang] || messages.fr)}`, '_blank', 'noopener');
   };
 
   return h(React.Fragment, null,
@@ -37,13 +45,9 @@ function App() {
     h(Hero, { onOrder: openOrder }),
     h(LeagueLogos, null),
     h(Pricing, { onOrder: openOrder }),
-    h(Channels, null),
-    h(DuoOffer, { onOrder: openOrder }),
     h(Showcase, null),
-    h(Features, null),
     h(HowItWorks, { onOrder: openOrder }),
     h(Devices, null),
-    h(Reasons, null),
     h(Quotes, null),
     h(Faq, null),
     h(CtaBand, { onOrder: openOrder }),
