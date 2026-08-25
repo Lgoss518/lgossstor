@@ -48,7 +48,6 @@ function Nav({ onOrder }) {
   const [menu, setMenu] = React.useState(false);
   const close = () => setMenu(false);
   const links = [
-    ['#features', t('nav_features')],
     ['#content', t('nav_content')],
     ['#pricing', t('nav_pricing')],
     ['#install', t('nav_install')],

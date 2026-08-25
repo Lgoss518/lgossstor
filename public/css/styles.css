@@ -1335,3 +1335,28 @@ html[dir="ltr"] .lang-menu { text-align: left; }
 /* Plan price: hide bare "درهم"/currency label since price already contains it */
 .plan-price span:not(.grad-text) { display: none; }
 .duo-price span:not(.grad-text) { display: none; }
+
+/* Premium, concise conversion flow */
+html { scroll-behavior: smooth; }
+body { background: #090806; }
+a[href*="lovable.dev"], [data-lovable-badge], [class*="lovable-badge"] { display: none !important; }
+.plans { align-items: stretch; }
+.plan { background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); border-color: rgba(245,210,101,.13); }
+.plan.featured { background: linear-gradient(160deg, rgba(220,168,42,.16), rgba(255,255,255,.025)); }
+.plan-price b { letter-spacing: -.045em; }
+.lang-btn { min-width: 72px; justify-content: center; }
+
+@media (max-width: 720px) {
+  .container { padding-inline: 18px; }
+  section { padding-block: 68px; }
+  .hero { min-height: auto; padding-top: 112px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(42px, 12vw, 60px); line-height: 1.02; }
+  .hero-sub { font-size: 16px; line-height: 1.7; }
+  .plans { grid-template-columns: 1fr; gap: 14px; }
+  .plan { padding: 24px 20px; border-radius: 20px; }
+  .plan.featured { transform: none; order: -1; }
+  .plan-price b { font-size: 48px; }
+  .lang-menu { position: fixed; top: 72px; left: 16px; right: 16px; min-width: 0; }
+  .show-grid, .device-grid, .steps { gap: 12px; }
+  .sticky-cta { bottom: max(10px, env(safe-area-inset-bottom)); left: 10px; right: 10px; border-radius: 16px; }
+}

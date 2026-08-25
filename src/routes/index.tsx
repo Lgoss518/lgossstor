@@ -38,6 +38,16 @@ const HTML = `<!DOCTYPE html><html dir="ltr" lang="fr" data-theme="gold"><head>
 <script src="/js/extras.js"></script>
 <script src="/js/sections-mid.js"></script>
 <script src="/js/app.js"></script>
+<script>
+(() => {
+  const clean = () => document.querySelectorAll('a,button,div').forEach((el) => {
+    const text = (el.textContent || '').trim().toLowerCase();
+    if (text === 'edit with lovable' || (el.tagName === 'A' && el.href && el.href.includes('lovable.dev'))) el.remove();
+  });
+  clean();
+  new MutationObserver(clean).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body></html>`;
 
 export const Route = createFileRoute("/")({

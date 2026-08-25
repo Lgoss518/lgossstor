@@ -5,25 +5,11 @@ const useLang = window.useLang;
 
 function PromoBar() {
   useLang();
-  const [left, setLeft] = React.useState('');
-  React.useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      const end = new Date(now); end.setHours(24, 0, 0, 0);
-      const d = Math.max(0, end - now);
-      const H = String(Math.floor(d / 3600000)).padStart(2, '0');
-      const M = String(Math.floor(d % 3600000 / 60000)).padStart(2, '0');
-      const S = String(Math.floor(d % 60000 / 1000)).padStart(2, '0');
-      setLeft(H + ':' + M + ':' + S);
-    };
-    tick(); const id = setInterval(tick, 1000); return () => clearInterval(id);
-  }, []);
-  const msg = { fr: '🎁 Offre du jour : jusqu\'à 68% d\'économie sur l\'offre 12 mois — se termine dans',
-                ar: '🎁 عرض اليوم: خصم يصل إلى 68% على باقة السنة — ينتهي خلال',
-                en: '🎁 Today\'s offer: up to 68% off on the 12-month plan — ends in' };
+  const msg = { fr: '✦ Offre premium : économisez 63% sur la formule 12 mois',
+                ar: '✦ العرض المميز: وفّر 63% مع باقة 12 شهراً',
+                en: '✦ Premium offer: save 63% with the 12-month plan' };
   return h('div', { className: 'promo' },
-    h('span', null, msg[window.LANG.get()] || msg.fr),
-    h('span', { className: 'time' }, left));
+    h('span', null, msg[window.LANG.get()] || msg.fr));
 }
 
 function CountUp({ value }) {

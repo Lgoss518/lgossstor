@@ -4,15 +4,15 @@ const t = k => window.LANG.t(k);
 const useLang = window.useLang;
 
 const CHIPS_META = [
-  { lk: 'stat_ch', v: '+60,000' },
-  { lk: 'stat_vod', v: '+120,000' },
+  { lk: 'stat_ch', v: '+55,000' },
+  { lk: 'stat_vod', v: '+200,000' },
 ];
 
 function Showcase() {
   useLang();
   const chips = [
-    [t('stat_ch'), '+60,000'],
-    [t('stat_vod'), '+120,000'],
+    [t('stat_ch'), '+55,000'],
+    [t('stat_vod'), '+200,000'],
     [t('cc1'), '+12,000'],
     [t('cc2'), '+40,000'],
     [t('cc3'), '+3,000'],
@@ -234,7 +234,7 @@ function Footer() {
     h('div', { className: 'wrap footer-inner' },
       h(window.Logo, null),
       h('nav', { className: 'footer-links' },
-        h('a', { href: '#features' }, t('nav_features')),
+        h('a', { href: '#content' }, t('nav_content')),
         h('a', { href: '#pricing' }, t('nav_pricing')),
         h('a', { href: '#faq' }, t('nav_faq'))),
       h('nav', { className: 'footer-links footer-legal' },
